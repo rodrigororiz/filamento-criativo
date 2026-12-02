@@ -114,6 +114,74 @@
   .fab{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;padding:0;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
   .fab::before{width:28px;height:28px}
 
+
+  /* order / cart */
+  .btn-add{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:0;background:var(--green);color:var(--cream);font:700 14px "DM Sans",system-ui,sans-serif;cursor:pointer;transition:transform .15s,background .15s}
+  .btn-add::before{content:"+";font-size:18px;line-height:1;margin-top:-2px}
+  .btn-add:hover{background:var(--green-2);transform:translateY(-1px)}
+  .btn-add.added{background:var(--gold)}
+  .btn-add.added::before{content:"✓";font-size:14px;margin-top:0}
+  .btn-add:focus-visible,.btn-main:focus-visible,.dlg button:focus-visible,.dlg input:focus-visible,.dlg textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .how{display:flex;flex-wrap:wrap;gap:8px 22px;margin:4px 0 0;padding:0;list-style:none;font-size:14px;opacity:.85;counter-reset:s}
+  .how li{counter-increment:s}
+  .how li::before{content:counter(s);display:inline-grid;place-items:center;width:20px;height:20px;margin-right:7px;border-radius:50%;background:var(--gold);color:var(--green);font-weight:700;font-size:12px}
+
+  .cartbar{position:fixed;left:50%;bottom:16px;z-index:31;transform:translate(-50%,140%);transition:transform .25s;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 20px;border-radius:999px;background:var(--green);color:var(--cream);box-shadow:0 14px 30px -10px rgba(0,0,0,.55);border:1px solid rgba(247,242,232,.2);max-width:calc(100% - 24px)}
+  .cartbar.show{transform:translate(-50%,0)}
+  .cartbar .ct{font-size:14px;line-height:1.25;white-space:nowrap}
+  .cartbar .ct b{display:block;font:700 18px Fraunces,Georgia,serif;color:var(--cream)}
+  .btn-main{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;border:0;background:var(--gold);color:var(--green);font:700 15px "DM Sans",system-ui,sans-serif;cursor:pointer;text-decoration:none}
+  .btn-main:hover{filter:brightness(1.06)}
+  .btn-main[disabled]{opacity:.6;cursor:wait}
+  body.has-cart .fab{bottom:90px}
+
+  .dlg{border:0;padding:0;width:min(520px,100%);max-height:min(92vh,860px);border-radius:22px;background:var(--cream);color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+  .dlg::backdrop{background:rgba(20,30,24,.55);backdrop-filter:blur(2px)}
+  .dlg form{display:flex;flex-direction:column;max-height:inherit}
+  .dlg .dh{display:flex;align-items:center;gap:14px;padding:18px 20px 14px;border-bottom:1px solid #E3DACA}
+  .dlg .dh img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
+  .dlg .dh h2{font:700 20px/1.2 Fraunces,Georgia,serif;color:var(--green);margin:0}
+  .dlg .dh p{margin:2px 0 0;font:700 17px Fraunces,Georgia,serif;color:var(--red)}
+  .dlg .x{margin-left:auto;align-self:flex-start;flex:none;width:36px;height:36px;border-radius:50%;border:0;background:#E9E1D1;color:var(--green);font-size:20px;line-height:1;cursor:pointer}
+  .dlg .db{padding:16px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+  .dlg .df{padding:14px 20px 18px;border-top:1px solid #E3DACA;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .fld{display:flex;flex-direction:column;gap:6px;border:0;margin:0;padding:0;min-width:0}
+  .fld > label,.fld legend{font-weight:700;font-size:14px;color:var(--green);padding:0}
+  .fld small{color:var(--muted);font-size:12.5px}
+  .dlg input[type=text],.dlg input[type=tel],.dlg input[type=date],.dlg textarea{font:16px "DM Sans",system-ui,sans-serif;padding:11px 13px;border:1px solid #D6CCB8;border-radius:12px;background:#fff;color:var(--ink);width:100%}
+  .dlg textarea{min-height:70px;resize:vertical}
+  .qty{display:inline-flex;align-items:center;border:1px solid #D6CCB8;border-radius:999px;background:#fff;align-self:flex-start}
+  .qty button{width:40px;height:40px;border:0;background:none;font-size:20px;color:var(--green);cursor:pointer;border-radius:50%}
+  .qty input{width:46px;border:0;text-align:center;font:700 17px "DM Sans",system-ui,sans-serif;background:none;-moz-appearance:textfield}
+  .qty input::-webkit-inner-spin-button{display:none}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opts label{position:relative;cursor:pointer}
+  .opts input{position:absolute;opacity:0;pointer-events:none}
+  .opts span{display:inline-block;padding:9px 15px;border-radius:999px;border:1px solid #D6CCB8;background:#fff;font-size:14.5px}
+  .opts input:checked + span{background:var(--green);border-color:var(--green);color:var(--cream)}
+  .opts input:focus-visible + span{outline:3px solid var(--gold);outline-offset:2px}
+  .err{color:var(--red);font-size:13px;min-height:0}
+  .total{font-size:14px;color:var(--muted)}
+  .total b{display:block;font:700 22px Fraunces,Georgia,serif;color:var(--red)}
+
+  .lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .lines li{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:start;padding:10px;border-radius:14px;background:#fff;border:1px solid #E3DACA}
+  .lines img{width:52px;height:52px;border-radius:10px;object-fit:cover}
+  .lines h3{margin:0;font:700 15px/1.25 Fraunces,Georgia,serif;color:var(--green)}
+  .lines p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+  .lines .lp{text-align:right;font:700 15px Fraunces,Georgia,serif;color:var(--red);white-space:nowrap}
+  .lines .la{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}
+  .lines .la button{border:0;background:none;padding:2px 4px;font:500 12.5px "DM Sans",system-ui,sans-serif;color:var(--green);text-decoration:underline;cursor:pointer}
+  .empty{text-align:center;color:var(--muted);padding:20px 0}
+  .note{font-size:13px;color:var(--muted);margin:0}
+
+  @media (max-width:600px){
+    .dlg{width:100%;max-width:100%;max-height:94vh;margin:auto 0 0;border-radius:22px 22px 0 0}
+    .cartbar{left:12px;right:12px;transform:translateY(140%);justify-content:space-between}
+    .cartbar.show{transform:none}
+    body.has-cart .fab{bottom:96px}
+  }
+
   @media (max-width:900px){
     .hero .wrap{grid-template-columns:1fr;gap:36px;padding-top:44px;padding-bottom:64px}
     .grid{grid-template-columns:repeat(2,1fr)}
@@ -143,9 +211,14 @@
       <h1>Coleção de Natal</h1>
       <p class="lead">Peças decorativas feitas sob encomenda, camada por camada.</p>
       <div class="ctas">
-        <a class="btn-wa" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20gostaria%20de%20fazer%20uma%20encomenda." target="_blank" rel="noopener">Encomendar pelo WhatsApp</a>
+        <a class="btn-main" href="#colecao">Montar meu pedido</a>
         <a class="btn-ghost" href="#colecao">Ver as 32 peças ↓</a>
       </div>
+      <ol class="how" style="margin-top:22px">
+        <li>Escolha as peças</li>
+        <li>Quantidade, cor e prazo</li>
+        <li>Envie pelo WhatsApp</li>
+      </ol>
       <p class="from">Peças a partir de <b>R$ 12,00</b></p>
       <p class="ship-note">Entrega: retirada sem custo (local a combinar) ou frete por conta do cliente.</p>
     </div>
@@ -180,7 +253,7 @@
           <h3>Flocos de neve</h3>
           <p class="desc">Conjunto com 9 flocos para pendurar na árvore, com textura em relevo e furo para fita, em modelos variados.</p>
           <div class="size"><svg viewBox="0 0 22.47 17.80" width="112" height="89" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="13.60" x2="17.97" y2="13.60" stroke="#B8924A" stroke-width=".35"/><polygon points="8.40,13.60 8.53,13.53 8.53,5.03 8.40,5.10" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,5.10 8.40,5.10 8.53,5.03 0.73,5.03" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,13.60 8.40,13.60 8.40,5.10 0.60,5.10" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M10.77,1.40V13.60H17.37V1.40" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="14.07" cy="1.40" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="14.07" y="16.80" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>7,8 × 8,5 × 0,3 cm (média de cada)</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap">Preço do conjunto (9 flocos)</span><span class="price">R$ 22,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Flocos%20de%20neve%20%289%20flocos%29%20%E2%80%93%20R%24%2022%2C00" target="_blank" rel="noopener" aria-label="Encomendar Flocos de neve (9 flocos) pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap">Preço do conjunto (9 flocos)</span><span class="price">R$ 22,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;flocos-de-neve-9-flocos&quot;, &quot;n&quot;: &quot;Flocos de neve (9 flocos)&quot;, &quot;p&quot;: 22, &quot;img&quot;: &quot;img/flocos-de-neve-9-flocos.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Flocos de neve (9 flocos) ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -190,7 +263,7 @@
           <h3>Árvore LED vela</h3>
           <p class="desc">Par de luminárias em formato de pinheiro, com recortes vazados. Com a vela de LED acesa, projetam pontos de luz aconchegantes.</p>
           <div class="size"><svg viewBox="0 0 42.94 25.05" width="215" height="125" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="20.85" x2="38.44" y2="20.85" stroke="#B8924A" stroke-width=".35"/><polygon points="10.30,20.85 14.50,18.43 14.50,4.43 10.30,6.85" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,6.85 10.30,6.85 14.50,4.43 4.80,4.43" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,20.85 10.30,20.85 10.30,6.85 0.60,6.85" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><text x="5.45" y="24.05" text-anchor="middle" font-size="2.6" fill="#6B655C">menor</text><polygon points="25.10,20.85 29.00,18.60 29.00,0.60 25.10,2.85" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="16.10,2.85 25.10,2.85 29.00,0.60 20.00,0.60" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="16.10,20.85 25.10,20.85 25.10,2.85 16.10,2.85" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><text x="20.60" y="24.05" text-anchor="middle" font-size="2.6" fill="#6B655C">maior</text><path d="M31.24,8.65V20.85H37.84V8.65" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="34.54" cy="8.65" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="34.54" y="24.05" text-anchor="middle" font-size="2.6" fill="#6B655C">lata</text></svg><div class="size-t"><b>Menor: 9,7 × 9,7 × 14 cm</b><b>Maior: 9 × 9 × 18 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap">Preço do par (2 árvores)</span><span class="price">R$ 60,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20%C3%81rvore%20LED%20vela%20%282%20%C3%A1rvores%29%20%E2%80%93%20R%24%2060%2C00" target="_blank" rel="noopener" aria-label="Encomendar Árvore LED vela (2 árvores) pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap">Preço do par (2 árvores)</span><span class="price">R$ 60,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;arvore-led-vela-2-arvores&quot;, &quot;n&quot;: &quot;Árvore LED vela (2 árvores)&quot;, &quot;p&quot;: 60, &quot;img&quot;: &quot;img/arvore-led-vela-2-arvores.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Árvore LED vela (2 árvores) ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -200,7 +273,7 @@
           <h3>Boneco de neve</h3>
           <p class="desc">Boneco de neve com corpo canelado, cartola, botões e braços de galho. Decoração charmosa para mesas e estantes.</p>
           <div class="size"><svg viewBox="0 0 21.71 17.80" width="109" height="89" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="13.60" x2="17.21" y2="13.60" stroke="#B8924A" stroke-width=".35"/><polygon points="5.60,13.60 7.77,12.35 7.77,0.75 5.60,2.00" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,2.00 5.60,2.00 7.77,0.75 2.77,0.75" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,13.60 5.60,13.60 5.60,2.00 0.60,2.00" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M10.01,1.40V13.60H16.61V1.40" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="13.31" cy="1.40" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="13.31" y="16.80" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>5 × 5 × 11,6 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap"></span><span class="price">R$ 25,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Boneco%20de%20neve%20%E2%80%93%20R%24%2025%2C00" target="_blank" rel="noopener" aria-label="Encomendar Boneco de neve pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap"></span><span class="price">R$ 25,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;boneco-de-neve&quot;, &quot;n&quot;: &quot;Boneco de neve&quot;, &quot;p&quot;: 25, &quot;img&quot;: &quot;img/boneco-de-neve.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Boneco de neve ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -210,7 +283,7 @@
           <h3>Trem</h3>
           <p class="desc">Trenzinho natalino com locomotiva e vagões coloridos, incluindo um vagão com pinheirinhos. Ótimo para presentear.</p>
           
-          <div class="buy"><div><span class="cap"></span><span class="price">R$ 35,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Trem%20%E2%80%93%20R%24%2035%2C00" target="_blank" rel="noopener" aria-label="Encomendar Trem pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap"></span><span class="price">R$ 35,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;trem&quot;, &quot;n&quot;: &quot;Trem&quot;, &quot;p&quot;: 35, &quot;img&quot;: &quot;img/trem.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Trem ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -220,7 +293,7 @@
           <h3>Quebra-nozes</h3>
           <p class="desc">O clássico soldadinho quebra-nozes em design facetado moderno, ideal para janelas, aparadores e prateleiras.</p>
           <div class="size"><svg viewBox="0 0 22.68 23.95" width="113" height="120" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="19.75" x2="18.18" y2="19.75" stroke="#B8924A" stroke-width=".35"/><polygon points="6.40,19.75 8.74,18.40 8.74,0.60 6.40,1.95" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,1.95 6.40,1.95 8.74,0.60 2.94,0.60" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,19.75 6.40,19.75 6.40,1.95 0.60,1.95" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M10.98,7.55V19.75H17.58V7.55" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="14.28" cy="7.55" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="14.28" y="22.95" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>5,8 × 5,4 × 17,8 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap"></span><span class="price">R$ 30,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Quebra-nozes%20%E2%80%93%20R%24%2030%2C00" target="_blank" rel="noopener" aria-label="Encomendar Quebra-nozes pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap"></span><span class="price">R$ 30,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;quebra-nozes&quot;, &quot;n&quot;: &quot;Quebra-nozes&quot;, &quot;p&quot;: 30, &quot;img&quot;: &quot;img/quebra-nozes.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Quebra-nozes ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -230,7 +303,7 @@
           <h3>Árvore de Natal</h3>
           <p class="desc">Pinheiro em espiral com acabamento canelado e estrela no topo. Peça compacta que decora qualquer cantinho.</p>
           <div class="size"><svg viewBox="0 0 25.01 21.57" width="125" height="108" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="17.38" x2="20.51" y2="17.38" stroke="#B8924A" stroke-width=".35"/><polygon points="8.00,17.38 11.07,15.60 11.07,0.60 8.00,2.38" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,2.38 8.00,2.38 11.07,0.60 3.67,0.60" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,17.38 8.00,17.38 8.00,2.38 0.60,2.38" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M13.31,5.18V17.38H19.91V5.18" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="16.61" cy="5.18" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="16.61" y="20.57" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>7,4 × 7,1 × 15 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap"></span><span class="price">R$ 20,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20%C3%81rvore%20de%20Natal%20%E2%80%93%20R%24%2020%2C00" target="_blank" rel="noopener" aria-label="Encomendar Árvore de Natal pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap"></span><span class="price">R$ 20,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;arvore-de-natal&quot;, &quot;n&quot;: &quot;Árvore de Natal&quot;, &quot;p&quot;: 20, &quot;img&quot;: &quot;img/arvore-de-natal.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Árvore de Natal ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -240,7 +313,7 @@
           <h3>Guirlanda de Natal com laço</h3>
           <p class="desc">Guirlanda de ramos verdes com laço vermelho em textura de tricô. Para porta ou parede.</p>
           <div class="size"><svg viewBox="0 0 34.95 25.05" width="175" height="125" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="20.85" x2="30.45" y2="20.85" stroke="#B8924A" stroke-width=".35"/><polygon points="20.40,20.85 21.01,20.50 21.01,0.60 20.40,0.95" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,0.95 20.40,0.95 21.01,0.60 1.21,0.60" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,20.85 20.40,20.85 20.40,0.95 0.60,0.95" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M23.25,8.65V20.85H29.85V8.65" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="26.55" cy="8.65" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="26.55" y="24.05" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>19,8 × 19,9 × 1,4 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap"></span><span class="price">R$ 50,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Guirlanda%20de%20Natal%20com%20la%C3%A7o%20%E2%80%93%20R%24%2050%2C00" target="_blank" rel="noopener" aria-label="Encomendar Guirlanda de Natal com laço pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap"></span><span class="price">R$ 50,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;guirlanda-de-natal-com-laco&quot;, &quot;n&quot;: &quot;Guirlanda de Natal com laço&quot;, &quot;p&quot;: 50, &quot;img&quot;: &quot;img/guirlanda-de-natal-com-laco.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Guirlanda de Natal com laço ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -250,7 +323,7 @@
           <h3>Trio de Gnomos</h3>
           <p class="desc">Gnomos de gorro comprido, cada um com uma textura: folhas, espiral e canelado. A foto mostra 3 unidades; o preço é por unidade.</p>
           <div class="size"><svg viewBox="0 0 23.45 21.25" width="117" height="106" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="17.05" x2="18.95" y2="17.05" stroke="#B8924A" stroke-width=".35"/><polygon points="7.00,17.05 9.51,15.60 9.51,0.60 7.00,2.05" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,2.05 7.00,2.05 9.51,0.60 3.11,0.60" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,17.05 7.00,17.05 7.00,2.05 0.60,2.05" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M11.75,4.85V17.05H18.35V4.85" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="15.05" cy="4.85" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="15.05" y="20.25" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>6,4 × 5,8 × 15 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap">Preço por unidade</span><span class="price">R$ 25,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Trio%20de%20Gnomos%20%E2%80%93%20R%24%2025%2C00" target="_blank" rel="noopener" aria-label="Encomendar Trio de Gnomos pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap">Preço por unidade</span><span class="price">R$ 25,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;trio-de-gnomos&quot;, &quot;n&quot;: &quot;Trio de Gnomos&quot;, &quot;p&quot;: 25, &quot;img&quot;: &quot;img/trio-de-gnomos.webp&quot;, &quot;c&quot;: [&quot;Verde&quot;, &quot;Creme&quot;, &quot;Marrom&quot;]}" aria-label="Adicionar Trio de Gnomos ao pedido">Adicionar</button></div>
         </div>
       </article>
     </div>
@@ -268,7 +341,7 @@
           <h3>Gnomo Nórdico Natalino Estilo Tricô</h3>
           <p class="desc">Gnomo nórdico de gorro vermelho e barba longa, com a textura de um bichinho de tricô.</p>
           <div class="size"><svg viewBox="0 0 25.48 17.80" width="127" height="89" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="13.60" x2="20.98" y2="13.60" stroke="#B8924A" stroke-width=".35"/><polygon points="8.90,13.60 11.54,12.07 11.54,2.07 8.90,3.60" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,3.60 8.90,3.60 11.54,2.07 3.24,2.07" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,13.60 8.90,13.60 8.90,3.60 0.60,3.60" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M13.78,1.40V13.60H20.38V1.40" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="17.08" cy="1.40" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="17.08" y="16.80" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>8,3 × 6,1 × 10 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap"></span><span class="price">R$ 35,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Gnomo%20N%C3%B3rdico%20Natalino%20Estilo%20Tric%C3%B4%20%E2%80%93%20R%24%2035%2C00" target="_blank" rel="noopener" aria-label="Encomendar Gnomo Nórdico Natalino Estilo Tricô pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap"></span><span class="price">R$ 35,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;gnomo-nordico-natalino-estilo-trico&quot;, &quot;n&quot;: &quot;Gnomo Nórdico Natalino Estilo Tricô&quot;, &quot;p&quot;: 35, &quot;img&quot;: &quot;img/gnomo-nordico-natalino-estilo-trico.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Gnomo Nórdico Natalino Estilo Tricô ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -278,7 +351,7 @@
           <h3>Sra. Claus Tricotada</h3>
           <p class="desc">A Mamãe Noel em versão tricotada, com coque branco e vestido vermelho.</p>
           <div class="size"><svg viewBox="0 0 20.87 17.80" width="104" height="89" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="13.60" x2="16.37" y2="13.60" stroke="#B8924A" stroke-width=".35"/><polygon points="5.20,13.60 6.93,12.60 6.93,6.30 5.20,7.30" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,7.30 5.20,7.30 6.93,6.30 2.33,6.30" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,13.60 5.20,13.60 5.20,7.30 0.60,7.30" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M9.17,1.40V13.60H15.77V1.40" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="12.47" cy="1.40" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="12.47" y="16.80" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>4,6 × 4 × 6,3 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap"></span><span class="price">R$ 18,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Sra.%20Claus%20Tricotada%20%E2%80%93%20R%24%2018%2C00" target="_blank" rel="noopener" aria-label="Encomendar Sra. Claus Tricotada pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap"></span><span class="price">R$ 18,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;sra-claus-tricotada&quot;, &quot;n&quot;: &quot;Sra. Claus Tricotada&quot;, &quot;p&quot;: 18, &quot;img&quot;: &quot;img/sra-claus-tricotada.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Sra. Claus Tricotada ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -288,7 +361,7 @@
           <h3>Urso Polar de Natal com Aparência de Tricô</h3>
           <p class="desc">Ursinho polar branco com gorro de Papai Noel e textura de tricô.</p>
           <div class="size"><svg viewBox="0 0 22.33 17.80" width="112" height="89" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="13.60" x2="17.83" y2="13.60" stroke="#B8924A" stroke-width=".35"/><polygon points="6.10,13.60 8.39,12.28 8.39,4.28 6.10,5.60" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,5.60 6.10,5.60 8.39,4.28 2.89,4.28" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,13.60 6.10,13.60 6.10,5.60 0.60,5.60" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M10.63,1.40V13.60H17.23V1.40" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="13.93" cy="1.40" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="13.93" y="16.80" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>5,5 × 5,3 × 8 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap"></span><span class="price">R$ 18,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Urso%20Polar%20de%20Natal%20com%20Apar%C3%AAncia%20de%20Tric%C3%B4%20%E2%80%93%20R%24%2018%2C00" target="_blank" rel="noopener" aria-label="Encomendar Urso Polar de Natal com Aparência de Tricô pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap"></span><span class="price">R$ 18,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;urso-polar-de-natal-com-aparencia-de-trico&quot;, &quot;n&quot;: &quot;Urso Polar de Natal com Aparência de Tricô&quot;, &quot;p&quot;: 18, &quot;img&quot;: &quot;img/urso-polar-de-natal-com-aparencia-de-trico.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Urso Polar de Natal com Aparência de Tricô ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -298,7 +371,7 @@
           <h3>Boneco de Neve de Natal com Tricô</h3>
           <p class="desc">Boneco de neve de cartola, cachecol vermelho e braços de galho, todo com textura de tricô.</p>
           <div class="size"><svg viewBox="0 0 26.37 17.80" width="132" height="89" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="13.60" x2="21.87" y2="13.60" stroke="#B8924A" stroke-width=".35"/><polygon points="9.70,13.60 12.43,12.03 12.43,2.03 9.70,3.60" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,3.60 9.70,3.60 12.43,2.03 3.33,2.03" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,13.60 9.70,13.60 9.70,3.60 0.60,3.60" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M14.67,1.40V13.60H21.27V1.40" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="17.97" cy="1.40" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="17.97" y="16.80" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>9,1 × 6,3 × 10 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap"></span><span class="price">R$ 35,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Boneco%20de%20Neve%20de%20Natal%20com%20Tric%C3%B4%20%E2%80%93%20R%24%2035%2C00" target="_blank" rel="noopener" aria-label="Encomendar Boneco de Neve de Natal com Tricô pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap"></span><span class="price">R$ 35,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;boneco-de-neve-de-natal-com-trico&quot;, &quot;n&quot;: &quot;Boneco de Neve de Natal com Tricô&quot;, &quot;p&quot;: 35, &quot;img&quot;: &quot;img/boneco-de-neve-de-natal-com-trico.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Boneco de Neve de Natal com Tricô ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -308,7 +381,7 @@
           <h3>Rena de Natal de Tricô: Edição Fofa</h3>
           <p class="desc">Rena de nariz vermelho e cachecol, com proporções fofinhas e textura de tricô.</p>
           <div class="size"><svg viewBox="0 0 25.02 17.80" width="125" height="89" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="13.60" x2="20.52" y2="13.60" stroke="#B8924A" stroke-width=".35"/><polygon points="7.10,13.60 11.08,11.30 11.08,1.30 7.10,3.60" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,3.60 7.10,3.60 11.08,1.30 4.58,1.30" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,13.60 7.10,13.60 7.10,3.60 0.60,3.60" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M13.32,1.40V13.60H19.92V1.40" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="16.62" cy="1.40" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="16.62" y="16.80" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>6,5 × 9,2 × 10 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap"></span><span class="price">R$ 35,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Rena%20de%20Natal%20de%20Tric%C3%B4%3A%20Edi%C3%A7%C3%A3o%20Fofa%20%E2%80%93%20R%24%2035%2C00" target="_blank" rel="noopener" aria-label="Encomendar Rena de Natal de Tricô: Edição Fofa pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap"></span><span class="price">R$ 35,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;rena-de-natal-de-trico-edicao-fofa&quot;, &quot;n&quot;: &quot;Rena de Natal de Tricô: Edição Fofa&quot;, &quot;p&quot;: 35, &quot;img&quot;: &quot;img/rena-de-natal-de-trico-edicao-fofa.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Rena de Natal de Tricô: Edição Fofa ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -318,7 +391,7 @@
           <h3>Decoração de Alce de Natal Tricotado</h3>
           <p class="desc">Alce sentadinho com textura de tricô. A foto mostra 3 unidades, nas cores verde, creme e marrom; o preço é por unidade.</p>
           <div class="size"><svg viewBox="0 0 24.12 17.80" width="121" height="89" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="13.60" x2="19.62" y2="13.60" stroke="#B8924A" stroke-width=".35"/><polygon points="7.50,13.60 10.18,12.05 10.18,4.05 7.50,5.60" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,5.60 7.50,5.60 10.18,4.05 3.28,4.05" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,13.60 7.50,13.60 7.50,5.60 0.60,5.60" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M12.42,1.40V13.60H19.02V1.40" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="15.72" cy="1.40" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="15.72" y="16.80" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>6,9 × 6,2 × 8 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap">Preço por unidade</span><span class="price">R$ 18,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Decora%C3%A7%C3%A3o%20de%20Alce%20de%20Natal%20Tricotado%20%288%20cm%29%20%E2%80%93%20R%24%2018%2C00" target="_blank" rel="noopener" aria-label="Encomendar Decoração de Alce de Natal Tricotado (8 cm) pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap">Preço por unidade</span><span class="price">R$ 18,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;decoracao-de-alce-de-natal-tricotado-8-cm&quot;, &quot;n&quot;: &quot;Decoração de Alce de Natal Tricotado (8 cm)&quot;, &quot;p&quot;: 18, &quot;img&quot;: &quot;img/decoracao-de-alce-de-natal-tricotado-8-cm.webp&quot;, &quot;c&quot;: [&quot;Verde&quot;, &quot;Creme&quot;, &quot;Marrom&quot;]}" aria-label="Adicionar Decoração de Alce de Natal Tricotado (8 cm) ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -328,7 +401,7 @@
           <h3>Rena de Natal Tricotada ou Boneco de Neve</h3>
           <p class="desc">Rena de cachecol trançado ou boneco de neve de gorro, ambos com textura de tricô. Escolha o modelo; o preço é por peça.</p>
           <div class="size"><svg viewBox="0 0 33.97 17.80" width="170" height="89" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="13.60" x2="29.47" y2="13.60" stroke="#B8924A" stroke-width=".35"/><polygon points="7.10,13.60 9.65,12.12 9.65,2.43 7.10,3.90" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,3.90 7.10,3.90 9.65,2.43 3.15,2.43" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,13.60 7.10,13.60 7.10,3.90 0.60,3.90" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><text x="3.85" y="16.80" text-anchor="middle" font-size="2.6" fill="#6B655C">Rena</text><polygon points="17.25,13.60 20.03,12.00 20.03,2.00 17.25,3.60" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="11.25,3.60 17.25,3.60 20.03,2.00 14.03,2.00" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="11.25,13.60 17.25,13.60 17.25,3.60 11.25,3.60" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><text x="14.25" y="16.80" text-anchor="middle" font-size="2.6" fill="#6B655C">Boneco</text><path d="M22.27,1.40V13.60H28.87V1.40" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="25.57" cy="1.40" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="25.57" y="16.80" text-anchor="middle" font-size="2.6" fill="#6B655C">lata</text></svg><div class="size-t"><b>Rena: 6,5 × 5,9 × 9,7 cm</b><b>Boneco: 6 × 6,4 × 10 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap">Rena</span><span class="price">R$ 20,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Rena%20de%20Natal%20Tricotada%20%E2%80%93%20R%24%2020%2C00" target="_blank" rel="noopener" aria-label="Encomendar Rena de Natal Tricotada pelo WhatsApp">Quero este</a></div><div class="buy"><div><span class="cap">Boneco de neve</span><span class="price">R$ 20,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Boneco%20de%20Neve%20Tricotado%20%E2%80%93%20R%24%2020%2C00" target="_blank" rel="noopener" aria-label="Encomendar Boneco de Neve Tricotado pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap">Rena</span><span class="price">R$ 20,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;rena-de-natal-tricotada&quot;, &quot;n&quot;: &quot;Rena de Natal Tricotada&quot;, &quot;p&quot;: 20, &quot;img&quot;: &quot;img/rena-de-natal-tricotada-ou-boneco-de-neve.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Rena de Natal Tricotada ao pedido">Adicionar</button></div><div class="buy"><div><span class="cap">Boneco de neve</span><span class="price">R$ 20,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;boneco-de-neve-tricotado&quot;, &quot;n&quot;: &quot;Boneco de Neve Tricotado&quot;, &quot;p&quot;: 20, &quot;img&quot;: &quot;img/rena-de-natal-tricotada-ou-boneco-de-neve.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Boneco de Neve Tricotado ao pedido">Adicionar</button></div>
         </div>
       </article>
     </div>
@@ -346,7 +419,7 @@
           <h3>Árvore de Natal Minimalista Decoração Japandi</h3>
           <p class="desc">Árvore em camadas suaves, com tronco e estrela no topo. Estilo japandi: natural e minimalista.</p>
           <div class="size"><svg viewBox="0 0 24.54 21.65" width="123" height="108" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="17.45" x2="20.04" y2="17.45" stroke="#B8924A" stroke-width=".35"/><polygon points="7.40,17.45 10.60,15.60 10.60,0.60 7.40,2.45" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,2.45 7.40,2.45 10.60,0.60 3.80,0.60" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,17.45 7.40,17.45 7.40,2.45 0.60,2.45" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M12.84,5.25V17.45H19.44V5.25" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="16.14" cy="5.25" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="16.14" y="20.65" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>6,8 × 7,4 × 15 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap"></span><span class="price">R$ 25,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20%C3%81rvore%20de%20Natal%20Minimalista%20Decora%C3%A7%C3%A3o%20Japandi%20%E2%80%93%20R%24%2025%2C00" target="_blank" rel="noopener" aria-label="Encomendar Árvore de Natal Minimalista Decoração Japandi pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap"></span><span class="price">R$ 25,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;arvore-de-natal-minimalista-decoracao-japandi&quot;, &quot;n&quot;: &quot;Árvore de Natal Minimalista Decoração Japandi&quot;, &quot;p&quot;: 25, &quot;img&quot;: &quot;img/arvore-de-natal-minimalista-decoracao-japandi.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Árvore de Natal Minimalista Decoração Japandi ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -356,7 +429,7 @@
           <h3>Rena Natalina</h3>
           <p class="desc">Rena estilizada de corpo canelado e chifres, em dois tamanhos. A foto mostra 3 unidades; o preço é por unidade.</p>
           <div class="size"><svg viewBox="0 0 31.33 23.80" width="157" height="119" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="19.60" x2="26.83" y2="19.60" stroke="#B8924A" stroke-width=".35"/><polygon points="5.20,19.60 7.19,18.45 7.19,4.95 5.20,6.10" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,6.10 5.20,6.10 7.19,4.95 2.59,4.95" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,19.60 5.20,19.60 5.20,6.10 0.60,6.10" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><text x="2.90" y="22.80" text-anchor="middle" font-size="2.6" fill="#6B655C">13,5</text><polygon points="14.79,19.60 17.39,18.10 17.39,0.60 14.79,2.10" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="8.79,2.10 14.79,2.10 17.39,0.60 11.39,0.60" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="8.79,19.60 14.79,19.60 14.79,2.10 8.79,2.10" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><text x="11.79" y="22.80" text-anchor="middle" font-size="2.6" fill="#6B655C">17,5</text><path d="M19.63,7.40V19.60H26.23V7.40" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="22.93" cy="7.40" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="22.93" y="22.80" text-anchor="middle" font-size="2.6" fill="#6B655C">lata</text></svg><div class="size-t"><b>13,5 cm: 4,6 × 4,6 × 13,5 cm</b><b>17,5 cm: 6 × 6 × 17,5 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap">13,5 cm · unidade</span><span class="price">R$ 15,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Rena%20Natalina%20%2813%2C5%20cm%29%20%E2%80%93%20R%24%2015%2C00" target="_blank" rel="noopener" aria-label="Encomendar Rena Natalina (13,5 cm) pelo WhatsApp">Quero este</a></div><div class="buy"><div><span class="cap">17,5 cm · unidade</span><span class="price">R$ 20,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Rena%20Natalina%20%2817%2C5%20cm%29%20%E2%80%93%20R%24%2020%2C00" target="_blank" rel="noopener" aria-label="Encomendar Rena Natalina (17,5 cm) pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap">13,5 cm · unidade</span><span class="price">R$ 15,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;rena-natalina-13-5-cm&quot;, &quot;n&quot;: &quot;Rena Natalina (13,5 cm)&quot;, &quot;p&quot;: 15, &quot;img&quot;: &quot;img/rena-natalina.webp&quot;, &quot;c&quot;: [&quot;Verde&quot;, &quot;Bege&quot;, &quot;Vinho&quot;]}" aria-label="Adicionar Rena Natalina (13,5 cm) ao pedido">Adicionar</button></div><div class="buy"><div><span class="cap">17,5 cm · unidade</span><span class="price">R$ 20,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;rena-natalina-17-5-cm&quot;, &quot;n&quot;: &quot;Rena Natalina (17,5 cm)&quot;, &quot;p&quot;: 20, &quot;img&quot;: &quot;img/rena-natalina.webp&quot;, &quot;c&quot;: [&quot;Verde&quot;, &quot;Bege&quot;, &quot;Vinho&quot;]}" aria-label="Adicionar Rena Natalina (17,5 cm) ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -366,7 +439,7 @@
           <h3>Árvore de Natal</h3>
           <p class="desc">Árvore de formas onduladas, como um tecido caindo, com estrela no topo.</p>
           <div class="size"><svg viewBox="0 0 27.01 19.97" width="135" height="100" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="15.77" x2="22.51" y2="15.77" stroke="#B8924A" stroke-width=".35"/><polygon points="9.30,15.77 13.07,13.60 13.07,0.60 9.30,2.77" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,2.77 9.30,2.77 13.07,0.60 4.37,0.60" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,15.77 9.30,15.77 9.30,2.77 0.60,2.77" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M15.31,3.57V15.77H21.91V3.57" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="18.61" cy="3.57" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="18.61" y="18.97" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>8,7 × 8,7 × 13 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap"></span><span class="price">R$ 15,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20%C3%81rvore%20de%20Natal%20%2813%20cm%29%20%E2%80%93%20R%24%2015%2C00" target="_blank" rel="noopener" aria-label="Encomendar Árvore de Natal (13 cm) pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap"></span><span class="price">R$ 15,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;arvore-de-natal-13-cm&quot;, &quot;n&quot;: &quot;Árvore de Natal (13 cm)&quot;, &quot;p&quot;: 15, &quot;img&quot;: &quot;img/arvore-de-natal-13-cm.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Árvore de Natal (13 cm) ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -376,7 +449,7 @@
           <h3>Árvores de Natal Espumantes</h3>
           <p class="desc">Árvore formada por esferas caneladas empilhadas, que brilham sob a luz.</p>
           <div class="size"><svg viewBox="0 0 27.87 22.12" width="139" height="111" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="17.93" x2="23.37" y2="17.93" stroke="#B8924A" stroke-width=".35"/><polygon points="9.90,17.93 13.93,15.60 13.93,0.60 9.90,2.93" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,2.93 9.90,2.93 13.93,0.60 4.63,0.60" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,17.93 9.90,17.93 9.90,2.93 0.60,2.93" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M16.17,5.73V17.93H22.77V5.73" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="19.47" cy="5.73" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="19.47" y="21.12" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>9,3 × 9,3 × 15 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap"></span><span class="price">R$ 40,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20%C3%81rvores%20de%20Natal%20Espumantes%20%2815%20cm%29%20%E2%80%93%20R%24%2040%2C00" target="_blank" rel="noopener" aria-label="Encomendar Árvores de Natal Espumantes (15 cm) pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap"></span><span class="price">R$ 40,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;arvores-de-natal-espumantes-15-cm&quot;, &quot;n&quot;: &quot;Árvores de Natal Espumantes (15 cm)&quot;, &quot;p&quot;: 40, &quot;img&quot;: &quot;img/arvores-de-natal-espumantes-15-cm.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Árvores de Natal Espumantes (15 cm) ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -386,7 +459,7 @@
           <h3>Feliz Natal com floco de neve</h3>
           <p class="desc">Letreiro “Feliz Natal” com floco de neve, para apoiar em mesas, aparadores e prateleiras.</p>
           <div class="size"><svg viewBox="0 0 28.12 19.14" width="141" height="96" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="14.94" x2="23.62" y2="14.94" stroke="#B8924A" stroke-width=".35"/><polygon points="13.60,14.94 14.18,14.60 14.18,0.60 13.60,0.94" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,0.94 13.60,0.94 14.18,0.60 1.18,0.60" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,14.94 13.60,14.94 13.60,0.94 0.60,0.94" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M16.42,2.74V14.94H23.02V2.74" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="19.72" cy="2.74" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="19.72" y="18.14" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>13 × 1,35 × 14 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap"></span><span class="price">R$ 20,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Feliz%20Natal%20com%20floco%20de%20neve%20%2813%20%C3%97%2014%20%C3%97%201%2C35%20cm%29%20%E2%80%93%20R%24%2020%2C00" target="_blank" rel="noopener" aria-label="Encomendar Feliz Natal com floco de neve (13 × 14 × 1,35 cm) pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap"></span><span class="price">R$ 20,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;feliz-natal-com-floco-de-neve-13-14-1-35-cm&quot;, &quot;n&quot;: &quot;Feliz Natal com floco de neve (13 × 14 × 1,35 cm)&quot;, &quot;p&quot;: 20, &quot;img&quot;: &quot;img/feliz-natal-com-floco-de-neve-13-14-1-35-cm.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Feliz Natal com floco de neve (13 × 14 × 1,35 cm) ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -396,7 +469,7 @@
           <h3>Gnomos divertidos fazendo salto de cavalinho – Estilo Japandi</h3>
           <p class="desc">Dupla de gnomos brincando de pular sela, com acabamento canelado. Uma peça divertida e cheia de movimento.</p>
           <div class="size"><svg viewBox="0 0 32.00 27.38" width="160" height="137" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="23.18" x2="27.50" y2="23.18" stroke="#B8924A" stroke-width=".35"/><polygon points="13.60,23.18 18.06,20.60 18.06,0.60 13.60,3.18" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,3.18 13.60,3.18 18.06,0.60 5.06,0.60" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,23.18 13.60,23.18 13.60,3.18 0.60,3.18" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M20.30,10.98V23.18H26.90V10.98" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="23.60" cy="10.98" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="23.60" y="26.38" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>13 × 10,3 × 20 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap"></span><span class="price">R$ 55,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Gnomos%20divertidos%20fazendo%20salto%20de%20cavalinho%20%E2%80%93%20Estilo%20Japandi%20%E2%80%93%20R%24%2055%2C00" target="_blank" rel="noopener" aria-label="Encomendar Gnomos divertidos fazendo salto de cavalinho – Estilo Japandi pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap"></span><span class="price">R$ 55,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;gnomos-divertidos-fazendo-salto-de-cavalinho-estilo-japandi&quot;, &quot;n&quot;: &quot;Gnomos divertidos fazendo salto de cavalinho – Estilo Japandi&quot;, &quot;p&quot;: 55, &quot;img&quot;: &quot;img/gnomos-divertidos-fazendo-salto-de-cavalinho-estilo-japandi.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Gnomos divertidos fazendo salto de cavalinho – Estilo Japandi ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -406,7 +479,7 @@
           <h3>Árvore de Natal Espiral Moderna</h3>
           <p class="desc">Árvore cônica em espiral com estrela no topo. A foto mostra várias unidades; o preço é por unidade.</p>
           <div class="size"><svg viewBox="0 0 25.57 20.73" width="128" height="104" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="16.53" x2="21.07" y2="16.53" stroke="#B8924A" stroke-width=".35"/><polygon points="8.30,16.53 11.63,14.60 11.63,0.60 8.30,2.53" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,2.53 8.30,2.53 11.63,0.60 3.93,0.60" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,16.53 8.30,16.53 8.30,2.53 0.60,2.53" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M13.87,4.33V16.53H20.47V4.33" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="17.17" cy="4.33" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="17.17" y="19.73" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>7,7 × 7,7 × 14 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap">Preço por unidade</span><span class="price">R$ 25,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20%C3%81rvore%20de%20Natal%20Espiral%20Moderna%20%E2%80%93%20R%24%2025%2C00" target="_blank" rel="noopener" aria-label="Encomendar Árvore de Natal Espiral Moderna pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap">Preço por unidade</span><span class="price">R$ 25,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;arvore-de-natal-espiral-moderna&quot;, &quot;n&quot;: &quot;Árvore de Natal Espiral Moderna&quot;, &quot;p&quot;: 25, &quot;img&quot;: &quot;img/arvore-de-natal-espiral-moderna.webp&quot;, &quot;c&quot;: [&quot;Verde&quot;, &quot;Creme&quot;, &quot;Vinho&quot;, &quot;Dourado&quot;]}" aria-label="Adicionar Árvore de Natal Espiral Moderna ao pedido">Adicionar</button></div>
         </div>
       </article>
     </div>
@@ -424,7 +497,7 @@
           <h3>Cenário de Natividade Minimalista</h3>
           <p class="desc">Sagrada Família em linhas fluidas e minimalistas, unida em uma só peça. Um presépio moderno e delicado.</p>
           <div class="size"><svg viewBox="0 0 30.20 21.80" width="151" height="109" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="17.60" x2="25.70" y2="17.60" stroke="#B8924A" stroke-width=".35"/><polygon points="12.80,17.60 16.26,15.60 16.26,0.60 12.80,2.60" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,2.60 12.80,2.60 16.26,0.60 4.06,0.60" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,17.60 12.80,17.60 12.80,2.60 0.60,2.60" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M18.50,5.40V17.60H25.10V5.40" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="21.80" cy="5.40" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="21.80" y="20.80" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>12,2 × 8 × 15 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap"></span><span class="price">R$ 100,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Cen%C3%A1rio%20de%20Natividade%20Minimalista%20%2815%20cm%29%20%E2%80%93%20R%24%20100%2C00" target="_blank" rel="noopener" aria-label="Encomendar Cenário de Natividade Minimalista (15 cm) pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap"></span><span class="price">R$ 100,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;cenario-de-natividade-minimalista-15-cm&quot;, &quot;n&quot;: &quot;Cenário de Natividade Minimalista (15 cm)&quot;, &quot;p&quot;: 100, &quot;img&quot;: &quot;img/cenario-de-natividade-minimalista-15-cm.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Cenário de Natividade Minimalista (15 cm) ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -434,7 +507,7 @@
           <h3>Cena de Natividade Minimalista – Conjunto de Natal com 5 Peças</h3>
           <p class="desc">Presépio em 5 peças no formato de casinhas: Sagrada Família, Reis Magos, pastor e animais. Monte a cena do seu jeito.</p>
           <div class="size"><svg viewBox="0 0 51.53 17.80" width="258" height="89" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="13.60" x2="47.03" y2="13.60" stroke="#B8924A" stroke-width=".35"/><polygon points="4.80,13.60 6.23,12.78 6.23,5.97 4.80,6.80" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,6.80 4.80,6.80 6.23,5.97 2.03,5.97" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,13.60 4.80,13.60 4.80,6.80 0.60,6.80" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="12.39,13.60 13.95,12.70 13.95,2.95 12.39,3.85" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="7.19,3.85 12.39,3.85 13.95,2.95 8.75,2.95" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="7.19,13.60 12.39,13.60 12.39,3.85 7.19,3.85" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="22.11,13.60 23.84,12.60 23.84,0.60 22.11,1.60" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="14.91,1.60 22.11,1.60 23.84,0.60 16.64,0.60" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="14.91,13.60 22.11,13.60 22.11,1.60 14.91,1.60" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="30.00,13.60 31.65,12.65 31.65,2.85 30.00,3.80" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="24.80,3.80 30.00,3.80 31.65,2.85 26.45,2.85" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="24.80,13.60 30.00,13.60 30.00,3.80 24.80,3.80" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="36.81,13.60 38.23,12.78 38.23,5.97 36.81,6.80" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="32.61,6.80 36.81,6.80 38.23,5.97 34.03,5.97" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="32.61,13.60 36.81,13.60 36.81,6.80 32.61,6.80" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M39.83,1.40V13.60H46.43V1.40" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="43.13" cy="1.40" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="43.13" y="16.80" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>Peças de 6,8 a 12 cm de altura</b><b>Maior: 7,2 × 4 × 12 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap">Preço do conjunto (5 peças)</span><span class="price">R$ 45,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Cena%20de%20Natividade%20Minimalista%20%E2%80%93%20Conjunto%20de%20Natal%20com%205%20Pe%C3%A7as%20%2812%20cm%20%C2%B7%205%20pe%C3%A7as%29%20%E2%80%93%20R%24%2045%2C00" target="_blank" rel="noopener" aria-label="Encomendar Cena de Natividade Minimalista – Conjunto de Natal com 5 Peças (12 cm · 5 peças) pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap">Preço do conjunto (5 peças)</span><span class="price">R$ 45,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;cena-de-natividade-minimalista-conjunto-de-natal-com-5-pecas-12-cm-5-pecas&quot;, &quot;n&quot;: &quot;Cena de Natividade Minimalista – Conjunto de Natal com 5 Peças (12 cm · 5 peças)&quot;, &quot;p&quot;: 45, &quot;img&quot;: &quot;img/cena-de-natividade-minimalista-conjunto-de-natal-com-5-pecas-12-cm-5-pecas.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Cena de Natividade Minimalista – Conjunto de Natal com 5 Peças (12 cm · 5 peças) ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -444,7 +517,7 @@
           <h3>Cena de Presépio Minimalista – Inspirada em Japandi</h3>
           <p class="desc">Sagrada Família em arco, com estrela no topo e acabamento canelado. Elegância japandi para o seu presépio.</p>
           <div class="size"><svg viewBox="0 0 25.59 20.40" width="128" height="102" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="16.20" x2="21.09" y2="16.20" stroke="#B8924A" stroke-width=".35"/><polygon points="9.40,16.20 11.65,14.90 11.65,0.60 9.40,1.90" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,1.90 9.40,1.90 11.65,0.60 2.85,0.60" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,16.20 9.40,16.20 9.40,1.90 0.60,1.90" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M13.89,4.00V16.20H20.49V4.00" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="17.19" cy="4.00" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="17.19" y="19.40" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>8,8 × 5,2 × 14,3 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap"></span><span class="price">R$ 50,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Cena%20de%20Pres%C3%A9pio%20Minimalista%20%E2%80%93%20Inspirada%20em%20Japandi%20%288%2C8%20%C3%97%205%2C2%20%C3%97%2014%2C3%20cm%29%20%E2%80%93%20R%24%2050%2C00" target="_blank" rel="noopener" aria-label="Encomendar Cena de Presépio Minimalista – Inspirada em Japandi (8,8 × 5,2 × 14,3 cm) pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap"></span><span class="price">R$ 50,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;cena-de-presepio-minimalista-inspirada-em-japandi-8-8-5-2-14-3-cm&quot;, &quot;n&quot;: &quot;Cena de Presépio Minimalista – Inspirada em Japandi (8,8 × 5,2 × 14,3 cm)&quot;, &quot;p&quot;: 50, &quot;img&quot;: &quot;img/cena-de-presepio-minimalista-inspirada-em-japandi-8-8-5-2-14-3-cm.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Cena de Presépio Minimalista – Inspirada em Japandi (8,8 × 5,2 × 14,3 cm) ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -454,7 +527,7 @@
           <h3>Castiçal Nossa Senhora Aparecida – Vela LED</h3>
           <p class="desc">Imagem de Nossa Senhora Aparecida com suporte para vela de LED na base, criando uma luz suave e acolhedora.</p>
           <div class="size"><svg viewBox="0 0 28.57 22.70" width="143" height="114" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="18.50" x2="24.07" y2="18.50" stroke="#B8924A" stroke-width=".35"/><polygon points="10.30,18.50 14.63,16.00 14.63,0.60 10.30,3.10" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,3.10 10.30,3.10 14.63,0.60 4.93,0.60" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,18.50 10.30,18.50 10.30,3.10 0.60,3.10" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M16.87,6.30V18.50H23.47V6.30" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="20.17" cy="6.30" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="20.17" y="21.70" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>9,7 × 10 × 15,4 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap"></span><span class="price">R$ 35,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Casti%C3%A7al%20Nossa%20Senhora%20Aparecida%20%E2%80%93%20Vela%20LED%20%289%2C7%20%C3%97%2010%20%C3%97%2015%2C4%20cm%29%20%E2%80%93%20R%24%2035%2C00" target="_blank" rel="noopener" aria-label="Encomendar Castiçal Nossa Senhora Aparecida – Vela LED (9,7 × 10 × 15,4 cm) pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap"></span><span class="price">R$ 35,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;castical-nossa-senhora-aparecida-vela-led-9-7-10-15-4-cm&quot;, &quot;n&quot;: &quot;Castiçal Nossa Senhora Aparecida – Vela LED (9,7 × 10 × 15,4 cm)&quot;, &quot;p&quot;: 35, &quot;img&quot;: &quot;img/castical-nossa-senhora-aparecida-vela-led-9-7-10-15-4-cm.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Castiçal Nossa Senhora Aparecida – Vela LED (9,7 × 10 × 15,4 cm) ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -464,7 +537,7 @@
           <h3>Porta Terço Nossa Senhora Aparecida</h3>
           <p class="desc">Imagem de Nossa Senhora Aparecida com base em bandeja para guardar o terço com carinho.</p>
           <div class="size"><svg viewBox="0 0 31.14 25.15" width="156" height="126" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="20.95" x2="26.64" y2="20.95" stroke="#B8924A" stroke-width=".35"/><polygon points="11.40,20.95 17.20,17.60 17.20,0.60 11.40,3.95" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,3.95 11.40,3.95 17.20,0.60 6.40,0.60" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,20.95 11.40,20.95 11.40,3.95 0.60,3.95" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M19.44,8.75V20.95H26.04V8.75" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="22.74" cy="8.75" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="22.74" y="24.15" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>10,8 × 13,4 × 17 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap"></span><span class="price">R$ 30,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Porta%20Ter%C3%A7o%20Nossa%20Senhora%20Aparecida%20%2810%2C8%20%C3%97%2013%2C4%20%C3%97%2017%20cm%29%20%E2%80%93%20R%24%2030%2C00" target="_blank" rel="noopener" aria-label="Encomendar Porta Terço Nossa Senhora Aparecida (10,8 × 13,4 × 17 cm) pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap"></span><span class="price">R$ 30,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;porta-terco-nossa-senhora-aparecida-10-8-13-4-17-cm&quot;, &quot;n&quot;: &quot;Porta Terço Nossa Senhora Aparecida (10,8 × 13,4 × 17 cm)&quot;, &quot;p&quot;: 30, &quot;img&quot;: &quot;img/porta-terco-nossa-senhora-aparecida-10-8-13-4-17-cm.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Porta Terço Nossa Senhora Aparecida (10,8 × 13,4 × 17 cm) ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -474,7 +547,7 @@
           <h3>Cena da Natividade de Natal em tricô</h3>
           <p class="desc">Maria, José e o Menino Jesus com textura de tricô, em tom cru. Um presépio aconchegante e delicado.</p>
           <div class="size"><svg viewBox="0 0 36.35 17.80" width="182" height="89" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="13.60" x2="31.85" y2="13.60" stroke="#B8924A" stroke-width=".35"/><polygon points="19.60,13.60 22.41,11.97 22.41,1.97 19.60,3.60" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,3.60 19.60,3.60 22.41,1.97 3.41,1.97" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,13.60 19.60,13.60 19.60,3.60 0.60,3.60" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M24.65,1.40V13.60H31.25V1.40" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="27.95" cy="1.40" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="27.95" y="16.80" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>19 × 6,5 × 10 cm (montado)</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap">Preço do conjunto</span><span class="price">R$ 38,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Cena%20da%20Natividade%20de%20Natal%20em%20tric%C3%B4%20%E2%80%93%20R%24%2038%2C00" target="_blank" rel="noopener" aria-label="Encomendar Cena da Natividade de Natal em tricô pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap">Preço do conjunto</span><span class="price">R$ 38,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;cena-da-natividade-de-natal-em-trico&quot;, &quot;n&quot;: &quot;Cena da Natividade de Natal em tricô&quot;, &quot;p&quot;: 38, &quot;img&quot;: &quot;img/cena-da-natividade-de-natal-em-trico.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Cena da Natividade de Natal em tricô ao pedido">Adicionar</button></div>
         </div>
       </article>
     </div>
@@ -492,7 +565,7 @@
           <h3>Amigos Doces de Natal – Árvore</h3>
           <p class="desc">Pinheiro verde com estrela no topo e encaixe redondo para um bombom. Lembrancinha perfeita para amigos e colegas. Bombom não incluso.</p>
           <div class="size"><svg viewBox="0 0 21.41 17.80" width="107" height="89" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="13.60" x2="16.91" y2="13.60" stroke="#B8924A" stroke-width=".35"/><polygon points="6.60,13.60 7.47,13.10 7.47,2.10 6.60,2.60" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,2.60 6.60,2.60 7.47,2.10 1.47,2.10" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,13.60 6.60,13.60 6.60,2.60 0.60,2.60" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M9.71,1.40V13.60H16.31V1.40" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="13.01" cy="1.40" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="13.01" y="16.80" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>6 × 2 × 11 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap"></span><span class="price">R$ 12,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Amigos%20Doces%20de%20Natal%20%E2%80%93%20%C3%81rvore%20%E2%80%93%20R%24%2012%2C00" target="_blank" rel="noopener" aria-label="Encomendar Amigos Doces de Natal – Árvore pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap"></span><span class="price">R$ 12,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;amigos-doces-de-natal-arvore&quot;, &quot;n&quot;: &quot;Amigos Doces de Natal – Árvore&quot;, &quot;p&quot;: 12, &quot;img&quot;: &quot;img/amigos-doces-de-natal-arvore.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Amigos Doces de Natal – Árvore ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -502,7 +575,7 @@
           <h3>Amigos Doces de Natal – Boneco de neve</h3>
           <p class="desc">Boneco de neve branco, de gorro e cachecol, com encaixe redondo para um bombom. Bombom não incluso.</p>
           <div class="size"><svg viewBox="0 0 21.31 17.80" width="107" height="89" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="13.60" x2="16.81" y2="13.60" stroke="#B8924A" stroke-width=".35"/><polygon points="6.50,13.60 7.37,13.10 7.37,2.00 6.50,2.50" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,2.50 6.50,2.50 7.37,2.00 1.47,2.00" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,13.60 6.50,13.60 6.50,2.50 0.60,2.50" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M9.61,1.40V13.60H16.21V1.40" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="12.91" cy="1.40" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="12.91" y="16.80" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>5,9 × 2 × 11,1 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap"></span><span class="price">R$ 12,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Amigos%20Doces%20de%20Natal%20%E2%80%93%20Boneco%20de%20neve%20%E2%80%93%20R%24%2012%2C00" target="_blank" rel="noopener" aria-label="Encomendar Amigos Doces de Natal – Boneco de neve pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap"></span><span class="price">R$ 12,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;amigos-doces-de-natal-boneco-de-neve&quot;, &quot;n&quot;: &quot;Amigos Doces de Natal – Boneco de neve&quot;, &quot;p&quot;: 12, &quot;img&quot;: &quot;img/amigos-doces-de-natal-boneco-de-neve.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Amigos Doces de Natal – Boneco de neve ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -512,7 +585,7 @@
           <h3>Amigos Doces de Natal – Papai Noel</h3>
           <p class="desc">Papai Noel vermelho de gorro e bigode, com encaixe redondo para um bombom. Bombom não incluso.</p>
           <div class="size"><svg viewBox="0 0 21.91 17.80" width="110" height="89" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="13.60" x2="17.41" y2="13.60" stroke="#B8924A" stroke-width=".35"/><polygon points="7.10,13.60 7.97,13.10 7.97,1.50 7.10,2.00" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,2.00 7.10,2.00 7.97,1.50 1.47,1.50" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,13.60 7.10,13.60 7.10,2.00 0.60,2.00" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M10.21,1.40V13.60H16.81V1.40" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="13.51" cy="1.40" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="13.51" y="16.80" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>6,5 × 2 × 11,6 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap"></span><span class="price">R$ 12,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Amigos%20Doces%20de%20Natal%20%E2%80%93%20Papai%20Noel%20%E2%80%93%20R%24%2012%2C00" target="_blank" rel="noopener" aria-label="Encomendar Amigos Doces de Natal – Papai Noel pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap"></span><span class="price">R$ 12,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;amigos-doces-de-natal-papai-noel&quot;, &quot;n&quot;: &quot;Amigos Doces de Natal – Papai Noel&quot;, &quot;p&quot;: 12, &quot;img&quot;: &quot;img/amigos-doces-de-natal-papai-noel.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Amigos Doces de Natal – Papai Noel ao pedido">Adicionar</button></div>
         </div>
       </article>
       <article class="card">
@@ -522,7 +595,7 @@
           <h3>Amigos Doces de Natal – Rena</h3>
           <p class="desc">Rena de chifres galhados, em tom marrom, com encaixe redondo para um bombom. Bombom não incluso.</p>
           <div class="size"><svg viewBox="0 0 21.01 17.80" width="105" height="89" role="img" aria-label="Ilustração do tamanho ao lado de uma lata de 350 ml"><line x1="0" y1="13.60" x2="16.51" y2="13.60" stroke="#B8924A" stroke-width=".35"/><polygon points="6.20,13.60 7.07,13.10 7.07,1.90 6.20,2.40" fill="#C9B184" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,2.40 6.20,2.40 7.07,1.90 1.47,1.90" fill="#F3EAD7" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><polygon points="0.60,13.60 6.20,13.60 6.20,2.40 0.60,2.40" fill="#E4D3AE" stroke="#1F3B2D" stroke-width=".3" stroke-linejoin="round"/><path d="M9.31,1.40V13.60H15.91V1.40" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><ellipse cx="12.61" cy="1.40" rx="3.30" ry="1.19" fill="#D5CEC2" stroke="#6B655C" stroke-width=".3" stroke-dasharray="1 1"/><text x="12.61" y="16.80" text-anchor="middle" font-size="2.6" fill="#6B655C">lata 350 ml</text></svg><div class="size-t"><b>5,6 × 2 × 11,2 cm</b><span>largura × profundidade × altura</span></div></div>
-          <div class="buy"><div><span class="cap"></span><span class="price">R$ 12,00</span></div><a class="btn-wa sm" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20tenho%20interesse%20em%3A%20Amigos%20Doces%20de%20Natal%20%E2%80%93%20Rena%20%E2%80%93%20R%24%2012%2C00" target="_blank" rel="noopener" aria-label="Encomendar Amigos Doces de Natal – Rena pelo WhatsApp">Quero este</a></div>
+          <div class="buy"><div><span class="cap"></span><span class="price">R$ 12,00</span></div><button type="button" class="btn-add" data-item="{&quot;id&quot;: &quot;amigos-doces-de-natal-rena&quot;, &quot;n&quot;: &quot;Amigos Doces de Natal – Rena&quot;, &quot;p&quot;: 12, &quot;img&quot;: &quot;img/amigos-doces-de-natal-rena.webp&quot;, &quot;c&quot;: []}" aria-label="Adicionar Amigos Doces de Natal – Rena ao pedido">Adicionar</button></div>
         </div>
       </article>
     </div>
@@ -532,7 +605,7 @@
 <section class="close">
   <div class="wrap">
     <h2>Gostou de alguma peça?</h2>
-    <p>Chame no WhatsApp e faça sua encomenda.</p>
+    <p>Toque em “Adicionar” nas peças que quiser, informe quantidade, cor e prazo, e envie o pedido pelo WhatsApp. Dúvidas? Chame no WhatsApp.</p>
     <div class="ship">
       <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#B8924A" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 21 7v10l-9 4.5L3 17V7l9-4.5Z"/><path d="M3 7l9 4.5L21 7M12 11.5v10"/></svg>
       <div><h3>Como receber</h3><p>Retirada sem custo, em local a combinar, ou envio com frete por conta do cliente.</p></div>
@@ -553,6 +626,307 @@
 </footer>
 
 <a class="btn-wa fab" href="https://wa.me/5531988069221?text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20de%20Natal%20da%203D%20Filamento%20Criativo%20e%20gostaria%20de%20fazer%20uma%20encomenda." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"></a>
+
+<div class="cartbar" id="cartbar" aria-live="polite">
+  <div class="ct"><span id="cb-count">0 itens</span><b id="cb-total">R$ 0,00</b></div>
+  <button type="button" class="btn-main" id="cb-open">Ver pedido</button>
+</div>
+
+<dialog class="dlg" id="dlg-item" aria-labelledby="di-name">
+  <form method="dialog" id="f-item" novalidate>
+    <div class="dh">
+      <img id="di-img" src="" alt="" width="64" height="64">
+      <div><h2 id="di-name"></h2><p id="di-price"></p></div>
+      <button type="button" class="x" data-close aria-label="Fechar">×</button>
+    </div>
+    <div class="db">
+      <div class="fld">
+        <label for="di-qty">Quantidade</label>
+        <div class="qty">
+          <button type="button" data-step="-1" aria-label="Diminuir quantidade">−</button>
+          <input id="di-qty" type="number" inputmode="numeric" min="1" max="99" value="1">
+          <button type="button" data-step="1" aria-label="Aumentar quantidade">+</button>
+        </div>
+      </div>
+      <div class="fld">
+        <label for="di-date">Precisa pronto até</label>
+        <input id="di-date" type="date" required>
+        <small>A data em que você precisa receber a peça. Confirmo pelo WhatsApp se dá tempo.</small>
+      </div>
+      <fieldset class="fld">
+        <legend>Cor</legend>
+        <div class="opts" id="di-colors"></div>
+        <input id="di-other" type="text" maxlength="60" placeholder="Qual cor você quer?" hidden>
+      </fieldset>
+      <p class="err" id="di-err" role="alert"></p>
+    </div>
+    <div class="df">
+      <div class="total">Subtotal<b id="di-sub">R$ 0,00</b></div>
+      <button type="submit" class="btn-main" id="di-ok">Adicionar ao pedido</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dlg" id="dlg-cart" aria-labelledby="dc-title">
+  <form method="dialog" id="f-cart" novalidate>
+    <div class="dh">
+      <div><h2 id="dc-title">Seu pedido</h2></div>
+      <button type="button" class="x" data-close aria-label="Fechar">×</button>
+    </div>
+    <div class="db">
+      <ul class="lines" id="dc-lines"></ul>
+      <p class="empty" id="dc-empty" hidden>Seu pedido está vazio. Escolha as peças e toque em “Adicionar”.</p>
+      <div id="dc-who">
+        <div class="fld">
+          <label for="dc-name">Seu nome</label>
+          <input id="dc-name" type="text" autocomplete="name" maxlength="80" required>
+        </div>
+        <div class="fld" style="margin-top:14px">
+          <label for="dc-phone">Seu WhatsApp</label>
+          <input id="dc-phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(31) 99999-9999" required>
+        </div>
+        <div class="fld" style="margin-top:14px">
+          <label for="dc-obs">Observações <small>(opcional)</small></label>
+          <textarea id="dc-obs" maxlength="500" placeholder="Retirada ou envio, nome para personalizar, etc."></textarea>
+        </div>
+      </div>
+      <p class="note">Ao enviar, o WhatsApp abre com o pedido pronto. É só tocar em enviar lá também.</p>
+      <p class="err" id="dc-err" role="alert"></p>
+    </div>
+    <div class="df">
+      <div class="total">Total<b id="dc-total">R$ 0,00</b></div>
+      <button type="submit" class="btn-main" id="dc-send">Enviar pedido pelo WhatsApp</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(() => {
+  const WA = "5531988069221";
+  const FB = {"apiKey":"AIzaSyC8Mmdsg7DeMLnaFmwyqwW2zhSHUAzgV5M","authDomain":"filamento-criativo-pedidos.firebaseapp.com","projectId":"filamento-criativo-pedidos","storageBucket":"filamento-criativo-pedidos.firebasestorage.app","messagingSenderId":"222260557407","appId":"1:222260557407:web:8b8977a1dd244a708f4dea"};
+  const KEY = "fc-pedido-v1";
+  const $ = id => document.getElementById(id);
+  const brl = v => "R$ " + v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const fmtDate = s => s ? s.split("-").reverse().join("/") : "";
+  const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+
+  let st;
+  try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { st = {}; }
+  st.items = st.items || []; st.who = st.who || {};
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+
+  const count = () => st.items.reduce((a, i) => a + i.q, 0);
+  const total = () => st.items.reduce((a, i) => a + i.q * i.p, 0);
+
+  function refreshBar() {
+    const n = count();
+    $("cb-count").textContent = n + (n === 1 ? " item" : " itens");
+    $("cb-total").textContent = brl(total());
+    $("cartbar").classList.toggle("show", n > 0);
+    document.body.classList.toggle("has-cart", n > 0);
+    const inCart = new Set(st.items.map(i => i.id));
+    document.querySelectorAll(".btn-add").forEach(b => {
+      const has = inCart.has(JSON.parse(b.dataset.item).id);
+      b.classList.toggle("added", has);
+      b.textContent = has ? "Adicionado" : "Adicionar";
+    });
+  }
+
+  // ---------- item dialog ----------
+  const dItem = $("dlg-item");
+  let cur = null, editIdx = -1;
+
+  function colorChoices(it) {
+    const box = $("di-colors");
+    const opts = it.c.length ? it.c.map(c => [c, c]) : [["Igual à foto", "Igual à foto"]];
+    opts.push(["__other", "Outra cor"]);
+    box.innerHTML = "";
+    opts.forEach(([v, label]) => {
+      const l = document.createElement("label");
+      l.innerHTML = '<input type="radio" name="cor"><span></span>';
+      l.querySelector("input").value = v;
+      l.querySelector("span").textContent = label;
+      box.appendChild(l);
+    });
+    box.onchange = () => {
+      const other = box.querySelector("input:checked")?.value === "__other";
+      $("di-other").hidden = !other;
+      if (other) $("di-other").focus();
+    };
+  }
+
+  function updSub() {
+    const q = Math.max(1, Math.min(99, parseInt($("di-qty").value) || 1));
+    $("di-sub").textContent = brl(q * cur.p);
+  }
+
+  function openItem(it, idx = -1) {
+    cur = it; editIdx = idx;
+    const line = idx >= 0 ? st.items[idx] : null;
+    $("di-img").src = it.img;
+    $("di-name").textContent = it.n;
+    $("di-price").textContent = brl(it.p) + " cada";
+    $("di-qty").value = line ? line.q : 1;
+    const min = new Date(); min.setDate(min.getDate() + 1);
+    $("di-date").min = iso(min);
+    $("di-date").value = line ? line.d : (st.lastDate && st.lastDate >= iso(min) ? st.lastDate : "");
+    colorChoices(it);
+    $("di-other").value = ""; $("di-other").hidden = true;
+    const known = [...$("di-colors").querySelectorAll("input")];
+    if (line) {
+      const m = known.find(r => r.value === line.cor);
+      if (m) m.checked = true;
+      else { known[known.length - 1].checked = true; $("di-other").hidden = false; $("di-other").value = line.cor; }
+    } else if (!it.c.length) known[0].checked = true;
+    $("di-ok").textContent = line ? "Salvar alterações" : "Adicionar ao pedido";
+    $("di-err").textContent = "";
+    updSub();
+    dItem.showModal();
+  }
+
+  dItem.querySelectorAll("[data-step]").forEach(b => b.onclick = () => {
+    const q = (parseInt($("di-qty").value) || 1) + +b.dataset.step;
+    $("di-qty").value = Math.max(1, Math.min(99, q)); updSub();
+  });
+  $("di-qty").oninput = updSub;
+
+  $("f-item").onsubmit = ev => {
+    ev.preventDefault();
+    const q = Math.max(1, Math.min(99, parseInt($("di-qty").value) || 1));
+    const d = $("di-date").value;
+    const r = $("di-colors").querySelector("input:checked");
+    let cor = r ? r.value : "";
+    if (cor === "__other") cor = $("di-other").value.trim();
+    let err = "";
+    if (!d) err = "Escolha a data em que precisa da peça pronta.";
+    else if (d < $("di-date").min) err = "Escolha uma data a partir de amanhã.";
+    else if (!r) err = "Escolha a cor.";
+    else if (!cor) err = "Escreva qual cor você quer.";
+    if (err) { $("di-err").textContent = err; return; }
+    const line = { id: cur.id, n: cur.n, p: cur.p, img: cur.img, c: cur.c, q, d, cor };
+    if (editIdx >= 0) st.items[editIdx] = line;
+    else {
+      const same = st.items.findIndex(i => i.id === line.id && i.d === d && i.cor === cor);
+      if (same >= 0) st.items[same].q = Math.min(99, st.items[same].q + q); else st.items.push(line);
+    }
+    st.lastDate = d;
+    save(); refreshBar(); dItem.close();
+    if (editIdx >= 0) renderCart();
+  };
+
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".btn-add");
+    if (b) openItem(JSON.parse(b.dataset.item));
+  });
+
+  // ---------- cart dialog ----------
+  const dCart = $("dlg-cart");
+
+  function renderCart() {
+    const ul = $("dc-lines");
+    ul.innerHTML = "";
+    st.items.forEach((i, k) => {
+      const li = document.createElement("li");
+      li.innerHTML = '<img alt="" width="52" height="52"><div><h3></h3><p class="l1"></p><p class="l2"></p></div>' +
+        '<div><div class="lp"></div><div class="la"><button type="button" data-edit>Editar</button><button type="button" data-del>Remover</button></div></div>';
+      li.querySelector("img").src = i.img;
+      li.querySelector("h3").textContent = i.q + "× " + i.n;
+      li.querySelector(".l1").textContent = "Cor: " + i.cor;
+      li.querySelector(".l2").textContent = "Pronto até " + fmtDate(i.d);
+      li.querySelector(".lp").textContent = brl(i.q * i.p);
+      li.querySelector("[data-edit]").onclick = () => openItem(i, k);
+      li.querySelector("[data-del]").onclick = () => { st.items.splice(k, 1); save(); refreshBar(); renderCart(); };
+      ul.appendChild(li);
+    });
+    const empty = !st.items.length;
+    $("dc-empty").hidden = !empty;
+    $("dc-who").hidden = empty;
+    $("dc-send").disabled = empty;
+    $("dc-total").textContent = brl(total());
+    $("dc-err").textContent = "";
+  }
+
+  $("cb-open").onclick = () => {
+    $("dc-name").value = st.who.nome || "";
+    $("dc-phone").value = st.who.tel || "";
+    $("dc-obs").value = st.who.obs || "";
+    renderCart(); dCart.showModal();
+  };
+  ["dc-name", "dc-phone", "dc-obs"].forEach((id, k) => $(id).oninput = () => {
+    st.who[["nome", "tel", "obs"][k]] = $(id).value; save();
+  });
+
+  document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
+  document.querySelectorAll(".dlg").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
+
+  function code() {
+    const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = new Uint8Array(4);
+    crypto.getRandomValues(r);
+    const t = new Date();
+    return String(t.getFullYear()).slice(2) + String(t.getMonth() + 1).padStart(2, "0") + String(t.getDate()).padStart(2, "0") +
+      "-" + [...r].map(x => a[x % a.length]).join("");
+  }
+
+  function message(o) {
+    const L = ["Olá! Sou " + o.nome + " e quero fazer este pedido (nº " + o.codigo + "):", ""];
+    o.itens.forEach((i, k) => {
+      L.push((k + 1) + ") " + i.qtd + "× " + i.nome + " – " + brl(i.preco) + (i.qtd > 1 ? " cada = " + brl(i.qtd * i.preco) : ""));
+      L.push("   Cor: " + i.cor + " · Pronto até: " + fmtDate(i.prazo));
+    });
+    L.push("", "Total: " + brl(o.total), "Meu WhatsApp: " + o.telefone);
+    if (o.obs) L.push("Obs.: " + o.obs);
+    return L.join("\n");
+  }
+
+  // Firestore REST: create the order (anyone can create; only the shop owner can read)
+  function fsVal(v) {
+    if (Array.isArray(v)) return { arrayValue: { values: v.map(fsVal) } };
+    if (v && typeof v === "object") return { mapValue: { fields: Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fsVal(x)])) } };
+    if (typeof v === "number") return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+    return { stringValue: String(v) };
+  }
+  async function store(o) {
+    if (!FB) return;
+    const base = "projects/" + FB.projectId + "/databases/(default)/documents";
+    const ctl = new AbortController(); setTimeout(() => ctl.abort(), 8000);
+    const res = await fetch("https://firestore.googleapis.com/v1/" + base + ":commit?key=" + FB.apiKey, {
+      method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl.signal,
+      body: JSON.stringify({ writes: [{
+        update: { name: base + "/pedidos/" + o.codigo, fields: fsVal(o).mapValue.fields },
+        currentDocument: { exists: false },
+        updateTransforms: [{ fieldPath: "criadoEm", setToServerValue: "REQUEST_TIME" }]
+      }] })
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+  }
+
+  $("f-cart").onsubmit = async ev => {
+    ev.preventDefault();
+    const nome = $("dc-name").value.trim(), tel = $("dc-phone").value.trim(), obs = $("dc-obs").value.trim();
+    let err = "";
+    if (!st.items.length) err = "Seu pedido está vazio.";
+    else if (nome.length < 2) err = "Escreva seu nome.";
+    else if (tel.replace(/\D/g, "").length < 10) err = "Escreva seu WhatsApp com DDD.";
+    if (err) { $("dc-err").textContent = err; return; }
+    const o = {
+      codigo: code(), nome, telefone: tel, obs, status: "novo",
+      itens: st.items.map(i => ({ id: i.id, nome: i.n, preco: i.p, qtd: i.q, cor: i.cor, prazo: i.d })),
+      total: Math.round(total() * 100) / 100,
+      prazoMin: st.items.map(i => i.d).sort()[0]
+    };
+    const btn = $("dc-send");
+    btn.disabled = true; btn.textContent = "Enviando…";
+    try { await store(o); } catch (e) { console.warn("Pedido não registrado no app:", e); }
+    const url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(message(o));
+    st.items = []; save(); refreshBar();
+    btn.disabled = false; btn.textContent = "Enviar pedido pelo WhatsApp";
+    dCart.close();
+    location.href = url;
+  };
+
+  refreshBar();
+})();
+</script>
 
 </body>
 </html>
