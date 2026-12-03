@@ -1,0 +1,295 @@
+[
+ {
+  "id": "flocos-de-neve-9-flocos",
+  "n": "Flocos de neve (9 flocos)",
+  "p": 22,
+  "img": "img/flocos-de-neve-9-flocos.webp",
+  "c": [],
+  "s": "Clássicos"
+ },
+ {
+  "id": "arvore-led-vela-2-arvores",
+  "n": "Árvore LED vela (2 árvores)",
+  "p": 60,
+  "img": "img/arvore-led-vela-2-arvores.webp",
+  "c": [],
+  "s": "Clássicos"
+ },
+ {
+  "id": "boneco-de-neve",
+  "n": "Boneco de neve",
+  "p": 25,
+  "img": "img/boneco-de-neve.webp",
+  "c": [],
+  "s": "Clássicos"
+ },
+ {
+  "id": "trem",
+  "n": "Trem",
+  "p": 35,
+  "img": "img/trem.webp",
+  "c": [],
+  "s": "Clássicos"
+ },
+ {
+  "id": "quebra-nozes",
+  "n": "Quebra-nozes",
+  "p": 30,
+  "img": "img/quebra-nozes.webp",
+  "c": [],
+  "s": "Clássicos"
+ },
+ {
+  "id": "arvore-de-natal",
+  "n": "Árvore de Natal",
+  "p": 20,
+  "img": "img/arvore-de-natal.webp",
+  "c": [],
+  "s": "Clássicos"
+ },
+ {
+  "id": "guirlanda-de-natal-com-laco",
+  "n": "Guirlanda de Natal com laço",
+  "p": 50,
+  "img": "img/guirlanda-de-natal-com-laco.webp",
+  "c": [],
+  "s": "Clássicos"
+ },
+ {
+  "id": "trio-de-gnomos",
+  "n": "Trio de Gnomos",
+  "p": 25,
+  "img": "img/trio-de-gnomos.webp",
+  "c": [
+   "Verde",
+   "Creme",
+   "Marrom"
+  ],
+  "s": "Clássicos"
+ },
+ {
+  "id": "sra-claus-tricotada",
+  "n": "Sra. Claus Tricotada",
+  "p": 18,
+  "img": "img/sra-claus-tricotada.webp",
+  "c": [],
+  "s": "Linha Tricô"
+ },
+ {
+  "id": "urso-polar-de-natal-com-aparencia-de-trico",
+  "n": "Urso Polar de Natal com Aparência de Tricô",
+  "p": 18,
+  "img": "img/urso-polar-de-natal-com-aparencia-de-trico.webp",
+  "c": [],
+  "s": "Linha Tricô"
+ },
+ {
+  "id": "boneco-de-neve-de-natal-com-trico",
+  "n": "Boneco de Neve de Natal com Tricô",
+  "p": 35,
+  "img": "img/boneco-de-neve-de-natal-com-trico.webp",
+  "c": [],
+  "s": "Linha Tricô"
+ },
+ {
+  "id": "rena-de-natal-de-trico-edicao-fofa",
+  "n": "Rena de Natal de Tricô: Edição Fofa",
+  "p": 35,
+  "img": "img/rena-de-natal-de-trico-edicao-fofa.webp",
+  "c": [],
+  "s": "Linha Tricô"
+ },
+ {
+  "id": "decoracao-de-alce-de-natal-tricotado-8-cm",
+  "n": "Decoração de Alce de Natal Tricotado (8 cm)",
+  "p": 18,
+  "img": "img/decoracao-de-alce-de-natal-tricotado-8-cm.webp",
+  "c": [
+   "Verde",
+   "Creme",
+   "Marrom"
+  ],
+  "s": "Linha Tricô"
+ },
+ {
+  "id": "rena-de-natal-tricotada",
+  "n": "Rena de Natal Tricotada",
+  "p": 20,
+  "img": "img/rena-de-natal-tricotada-ou-boneco-de-neve.webp",
+  "c": [],
+  "s": "Linha Tricô"
+ },
+ {
+  "id": "boneco-de-neve-tricotado",
+  "n": "Boneco de Neve Tricotado",
+  "p": 20,
+  "img": "img/rena-de-natal-tricotada-ou-boneco-de-neve.webp",
+  "c": [],
+  "s": "Linha Tricô"
+ },
+ {
+  "id": "arvore-de-natal-minimalista-decoracao-japandi",
+  "n": "Árvore de Natal Minimalista Decoração Japandi",
+  "p": 25,
+  "img": "img/arvore-de-natal-minimalista-decoracao-japandi.webp",
+  "c": [],
+  "s": "Linha Minimalista"
+ },
+ {
+  "id": "rena-natalina-13-5-cm",
+  "n": "Rena Natalina (13,5 cm)",
+  "p": 15,
+  "img": "img/rena-natalina.webp",
+  "c": [
+   "Verde",
+   "Bege",
+   "Vinho"
+  ],
+  "s": "Linha Minimalista"
+ },
+ {
+  "id": "rena-natalina-17-5-cm",
+  "n": "Rena Natalina (17,5 cm)",
+  "p": 20,
+  "img": "img/rena-natalina.webp",
+  "c": [
+   "Verde",
+   "Bege",
+   "Vinho"
+  ],
+  "s": "Linha Minimalista"
+ },
+ {
+  "id": "arvore-de-natal-13-cm",
+  "n": "Árvore de Natal (13 cm)",
+  "p": 15,
+  "img": "img/arvore-de-natal-13-cm.webp",
+  "c": [],
+  "s": "Linha Minimalista"
+ },
+ {
+  "id": "arvores-de-natal-espumantes-15-cm",
+  "n": "Árvores de Natal Espumantes (15 cm)",
+  "p": 40,
+  "img": "img/arvores-de-natal-espumantes-15-cm.webp",
+  "c": [],
+  "s": "Linha Minimalista"
+ },
+ {
+  "id": "feliz-natal-com-floco-de-neve-13-14-1-35-cm",
+  "n": "Feliz Natal com floco de neve (13 × 14 × 1,35 cm)",
+  "p": 20,
+  "img": "img/feliz-natal-com-floco-de-neve-13-14-1-35-cm.webp",
+  "c": [],
+  "s": "Linha Minimalista"
+ },
+ {
+  "id": "gnomos-divertidos-fazendo-salto-de-cavalinho-estilo-japandi",
+  "n": "Gnomos divertidos fazendo salto de cavalinho – Estilo Japandi",
+  "p": 55,
+  "img": "img/gnomos-divertidos-fazendo-salto-de-cavalinho-estilo-japandi.webp",
+  "c": [],
+  "s": "Linha Minimalista"
+ },
+ {
+  "id": "gnomo-de-arvore-de-natal",
+  "n": "Gnomo de Árvore de Natal",
+  "p": 35,
+  "img": "img/gnomo-de-arvore-de-natal.webp",
+  "c": [],
+  "s": "Linha Minimalista"
+ },
+ {
+  "id": "arvore-de-natal-espiral-moderna",
+  "n": "Árvore de Natal Espiral Moderna",
+  "p": 25,
+  "img": "img/arvore-de-natal-espiral-moderna.webp",
+  "c": [
+   "Verde",
+   "Creme",
+   "Vinho",
+   "Dourado"
+  ],
+  "s": "Linha Minimalista"
+ },
+ {
+  "id": "cenario-de-natividade-minimalista-15-cm",
+  "n": "Cenário de Natividade Minimalista (15 cm)",
+  "p": 100,
+  "img": "img/cenario-de-natividade-minimalista-15-cm.webp",
+  "c": [],
+  "s": "Presépios e Fé"
+ },
+ {
+  "id": "cena-de-natividade-minimalista-conjunto-de-natal-com-5-pecas-12-cm-5-pecas",
+  "n": "Cena de Natividade Minimalista – Conjunto de Natal com 5 Peças (12 cm · 5 peças)",
+  "p": 45,
+  "img": "img/cena-de-natividade-minimalista-conjunto-de-natal-com-5-pecas-12-cm-5-pecas.webp",
+  "c": [],
+  "s": "Presépios e Fé"
+ },
+ {
+  "id": "cena-de-presepio-minimalista-inspirada-em-japandi-8-8-5-2-14-3-cm",
+  "n": "Cena de Presépio Minimalista – Inspirada em Japandi (8,8 × 5,2 × 14,3 cm)",
+  "p": 50,
+  "img": "img/cena-de-presepio-minimalista-inspirada-em-japandi-8-8-5-2-14-3-cm.webp",
+  "c": [],
+  "s": "Presépios e Fé"
+ },
+ {
+  "id": "castical-nossa-senhora-aparecida-vela-led-9-7-10-15-4-cm",
+  "n": "Castiçal Nossa Senhora Aparecida – Vela LED (9,7 × 10 × 15,4 cm)",
+  "p": 35,
+  "img": "img/castical-nossa-senhora-aparecida-vela-led-9-7-10-15-4-cm.webp",
+  "c": [],
+  "s": "Presépios e Fé"
+ },
+ {
+  "id": "porta-terco-nossa-senhora-aparecida-10-8-13-4-17-cm",
+  "n": "Porta Terço Nossa Senhora Aparecida (10,8 × 13,4 × 17 cm)",
+  "p": 30,
+  "img": "img/porta-terco-nossa-senhora-aparecida-10-8-13-4-17-cm.webp",
+  "c": [],
+  "s": "Presépios e Fé"
+ },
+ {
+  "id": "cena-da-natividade-de-natal-em-trico",
+  "n": "Cena da Natividade de Natal em tricô",
+  "p": 38,
+  "img": "img/cena-da-natividade-de-natal-em-trico.webp",
+  "c": [],
+  "s": "Presépios e Fé"
+ },
+ {
+  "id": "amigos-doces-de-natal-arvore",
+  "n": "Amigos Doces de Natal – Árvore",
+  "p": 12,
+  "img": "img/amigos-doces-de-natal-arvore.webp",
+  "c": [],
+  "s": "Porta-bombons"
+ },
+ {
+  "id": "amigos-doces-de-natal-boneco-de-neve",
+  "n": "Amigos Doces de Natal – Boneco de neve",
+  "p": 12,
+  "img": "img/amigos-doces-de-natal-boneco-de-neve.webp",
+  "c": [],
+  "s": "Porta-bombons"
+ },
+ {
+  "id": "amigos-doces-de-natal-papai-noel",
+  "n": "Amigos Doces de Natal – Papai Noel",
+  "p": 12,
+  "img": "img/amigos-doces-de-natal-papai-noel.webp",
+  "c": [],
+  "s": "Porta-bombons"
+ },
+ {
+  "id": "amigos-doces-de-natal-rena",
+  "n": "Amigos Doces de Natal – Rena",
+  "p": 12,
+  "img": "img/amigos-doces-de-natal-rena.webp",
+  "c": [],
+  "s": "Porta-bombons"
+ }
+]
